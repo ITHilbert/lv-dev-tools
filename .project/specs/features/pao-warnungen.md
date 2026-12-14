@@ -1,9 +1,7 @@
+<!-- spec-status: ungeprueft -->
 # pao-warnungen — PHPUnit-Probleme in der Agenten-Ausgabe (#2286)
 
 Art: Bugfix. Risiko: normal. Paket: `ithilbert/dev-tools` (bisher Metapaket ohne Code).
-
-## Problem
-`laravel/pao` ersetzt in Agenten-Sitzungen (`CLAUDECODE`, `AI_AGENT` …) die PHPUnit-Ausgabe durch eine JSON-Zeile. Bei PHPUnit-eigenen Problemen (z. B. Data Provider liefert mehr Argumente als die Testmethode nimmt) steht dort `"result":"passed"`, der Prozess endet aber mit Exit-Code 1. Agenten halten rote Läufe für grün.
 
 ## Lösung
 dev-tools bringt eine Datei mit (`autoload.files`), die in Agenten-Sitzungen einen PHPUnit-Event-Subscriber registriert. Nach der pao-Zeile gibt sie eine zweite JSON-Zeile aus, wenn PHPUnit selbst Probleme gemeldet hat. Kein Eintrag in der `phpunit.xml` der Projekte nötig. Gleiche Idee wie pao (Datei in `autoload.files`).
@@ -21,10 +19,6 @@ dev-tools bringt eine Datei mit (`autoload.files`), die in Agenten-Sitzungen ein
 - Paratest und Pest werden nicht getestet; die Datei verhält sich dort nach bestem Wissen gleich, bricht aber nie einen Lauf ab (alles in `try/catch (\Throwable)`).
 - Bei `--help`, `--version`, `worker` gibt sie nichts aus (wie pao).
 
-## Nicht-Ziele
-- Kein Patch an `laravel/pao` (der Upstream-Pull-Request läuft über den Torrent-Admin).
-- Keine Änderung der Exit-Codes.
-- Kein Eintrag in `phpunit.xml` der Projekte.
 
-## Entscheidungsspielraum
-Dateiname, Namespace, Aufbau der Klassen, Testaufbau (Fixture-Projekt im Test, Aufruf per Prozess) frei. Paket wird von `metapackage` auf `library` umgestellt (Voraussetzung für `autoload`), Dev-Abhängigkeiten bleiben in `require`.
+## Offene Punkte
+- Umstellung #3470: Spec 1:1 aus `.project/features/pao-warnungen/spec.md` übernommen; Einmaliges (Problem, Nicht-Ziele, Entscheidungsspielraum) steht in [auftrag.md](../../auftraege/pao-warnungen/auftrag.md).

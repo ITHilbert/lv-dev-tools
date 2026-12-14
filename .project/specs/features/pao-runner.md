@@ -1,6 +1,7 @@
-# Spec pao-runner (#2434)
+<!-- spec-status: ungeprueft -->
+# pao-runner (#2434)
 Risiko: normal
-Art: Bugfix (Nachtrag zu pao-warnungen, `.project/features/pao-warnungen/spec.md`, AK4). Fund „sollte“ aus dem Review: PHPUnit-Probleme, die der Test-Runner selbst auslöst (nicht ein Test), fehlen in der Zusatzzeile.
+Art: Bugfix (Nachtrag zu pao-warnungen, [pao-warnungen](pao-warnungen.md), AK4). Fund „sollte“ aus dem Review: PHPUnit-Probleme, die der Test-Runner selbst auslöst (nicht ein Test), fehlen in der Zusatzzeile.
 Status: freigegeben (Task #2434 `freigabe`, Reviewer-Fund nach #1934; Moderator selbst im automode)
 Rückbau: entfällt (kein Übergangsstand)
 
@@ -14,8 +15,6 @@ Rückbau: entfällt (kein Übergangsstand)
 - **AK4** Gegeben Runner-Notices bzw. -Warnungen, Dann erscheinen sie entsprechend als `phpunit_runner_notices` / `phpunit_runner_warnings` mit `…_details` (nur wenn ein Fixture sie auslösen kann; sonst Prüfung am Code per Test, der die Getter-Namen in `ARTEN` abdeckt — Test-Writer entscheidet und nennt den Grund).
 - **AK5** README-Abschnitt „Agenten-Ausgabe: PHPUnit-Probleme“ nennt die Runner-Felder.
 
-## Nicht-Ziele
-Parallelläufe (#2429), Exit-Code-Änderungen.
 
-## Entscheidungsspielraum
-Feldnamen wie oben (Vorsilbe `phpunit_runner_`), Aufbau der Klasse, Testaufbau.
+## Offene Punkte
+- Umstellung #3470: Spec 1:1 aus `.project/features/pao-runner/spec.md` übernommen; Einmaliges (Nicht-Ziele, Entscheidungsspielraum) steht in [auftrag.md](../../auftraege/pao-runner/auftrag.md).

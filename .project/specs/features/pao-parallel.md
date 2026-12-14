@@ -1,11 +1,9 @@
-# Spec pao-parallel (#2429)
+<!-- spec-status: ungeprueft -->
+# pao-parallel (#2429)
 Risiko: normal
 Art: Bugfix (Nachtrag zu pao-warnungen #2286 und pao-runner #2434): Bei Parallelläufen fehlt die Zusatzzeile mit PHPUnit-eigenen Problemen.
 Status: freigegeben (Task #2429 `freigabe`; Torrent-Admin bestätigte im Task-Chat; Moderator selbst im automode)
 Rückbau: entfällt
-
-## Befund
-`php artisan test --parallel` startet `vendor/brianium/paratest/bin/paratest` als Kindprozess. Dort erkennt pao den Treiber `paratest` und legt das zusammengeführte Ergebnis der Worker in `Execution::current()->driver->testResult`. `PhpunitProblemeAusgabe` lässt nur die Binaries `phpunit` und `pest` zu und schließt `--parallel` aus; im Echtlauf (Fixture mit Data-Provider-Warnung, `CLAUDECODE=1`, `vendor/bin/paratest`) endet der Lauf mit Exit 1, pao meldet `result: passed`, die Zusatzzeile fehlt.
 
 ## Ziel
 Bei Binary `paratest` gibt die Datei in Agenten-Sitzungen nach der pao-Zeile dieselbe Zusatzzeile aus wie bei `phpunit` (Felder, `result` nach Exit-Code, `hinweis`). Das Ergebnis stammt aus dem zusammengeführten `TestResult` des Hauptprozesses (`Execution::current()->driver->testResult`), nicht aus den Worker-Prozessen. Die Worker bleiben still.
@@ -18,8 +16,6 @@ Bei Binary `paratest` gibt die Datei in Agenten-Sitzungen nach der pao-Zeile die
 - **AK5** Gegeben `php artisan test --parallel` in einem Laravel-Host (Standard-Testbefehl), Dann gilt AK1; nachgewiesen im Probeprojekt (Kopie von `/home/joerg/projekte/.worktrees/probe-laravel13`) oder, wenn nicht machbar, per Beleg, dass artisan paratest als Kindprozess startet (Test-Writer entscheidet, nennt Grund).
 - **AK6** Die bestehenden Tests `PaoWarnungenTest` und `PaoRunnerTest` bleiben grün; README-Abschnitt „Agenten-Ausgabe: PHPUnit-Probleme“ nennt Parallelläufe.
 
-## Nicht-Ziele
-Exit-Code-Änderungen, Änderungen an laravel/pao.
 
-## Entscheidungsspielraum
-Aufbau der Klasse (Ausgabe bei paratest in einem nach pao registrierten Shutdown-Callback), Testaufbau, Exit-Code-Berechnung im Hauptprozess (Fallback: jedes Problem gilt als Fehler, wie bisher).
+## Offene Punkte
+- Umstellung #3470: Spec 1:1 aus `.project/features/pao-parallel/spec.md` übernommen; Einmaliges (Befund, Nicht-Ziele, Entscheidungsspielraum) steht in [auftrag.md](../../auftraege/pao-parallel/auftrag.md).
